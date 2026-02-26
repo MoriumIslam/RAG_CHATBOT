@@ -1,0 +1,18 @@
+{
+  "third_party_integrations": {
+    "total_systems_integrated": "100+",
+    "integrated_systems": [
+      "NID (National ID)",
+      "Passport",
+      "BRN (Business Registration Number)",
+      "BTRC (Bangladesh Telecommunication Regulatory Commission)",
+      "BTCL (Bangladesh Telecom Limited)",
+      "NTMC (National Telecom Monitoring Centre)",
+      "IBASS++ (Inter-ministerial platform)",
+      "Banking systems",
+      "Mobile Financial Services (MFS)",
+      "Card payment systems",
+      "Internet banking systems"
+    ]
+  }
+}

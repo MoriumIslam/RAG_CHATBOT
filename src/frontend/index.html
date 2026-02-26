@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mysoft Heaven (BD) Ltd. - AI Chatbot</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      height: 80vh;
+      max-height: 600px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    /* Chat Area */
+    .chat-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      background: #f8f9fa;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      display: flex;
+      gap: 10px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message.user {
+      justify-content: flex-end;
+    }
+
+    .message.bot {
+      justify-content: flex-start;
+    }
+
+    .message-bubble {
+      max-width: 70%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      word-wrap: break-word;
+      line-height: 1.4;
+    }
+
+    .user .message-bubble {
+      background: #667eea;
+      color: white;
+      border-radius: 12px 12px 0 12px;
+    }
+
+    .bot .message-bubble {
+      background: white;
+      border: 1px solid #e0e0e0;
+      color: #333;
+      border-radius: 12px 12px 12px 0;
+    }
+
+    .message.bot .avatar {
+      width: 32px;
+      height: 32px;
+      background: #667eea;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .bot-status {
+      font-size: 11px;
+      color: #999;
+      margin-top: 3px;
+      display: flex;
+      gap: 5px;
+    }
+
+    .source-indicator {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .loading {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .loading span {
+      width: 8px;
+      height: 8px;
+      background: #667eea;
+      border-radius: 50%;
+      animation: pulse 1.4s infinite;
+    }
+
+    .loading span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .loading span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.3;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Input Area */
+    .input-area {
+      padding: 15px 20px;
+      background: white;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      flex: 1;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid #e0e0e0;
+      border-radius: 24px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    button {
+      padding: 12px 24px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 24px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Suggestions */
+    .suggestions {
+      padding: 15px;
+      background: #f0f4ff;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .suggestions-title {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .suggestion-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .suggestion-pill {
+      background: white;
+      border: 1px solid #667eea;
+      color: #667eea;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .suggestion-pill:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 600px) {
+      .message-bubble {
+        max-width: 90%;
+      }
+
+      .header h1 {
+        font-size: 18px;
+      }
+
+      .input-area {
+        flex-direction: column;
+      }
+
+      .input-group {
+        width: 100%;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #999;
+      text-align: center;
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .empty-state-text {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state-subtext {
+      font-size: 13px;
+      color: #bbb;
+      max-width: 400px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>🤖 Mysoft Heaven (BD) Ltd.</h1>
+      <p>AI Chatbot - Ask me anything about our company, services, and projects!</p>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container" id="chatContainer">
+      <div class="empty-state">
+        <div class="empty-state-icon">👋</div>
+        <div class="empty-state-text">Welcome to Mysoft Heaven Chatbot!</div>
+        <div class="empty-state-subtext">Ask me about our services, projects, team, and more. I'll only use official
+          company information to answer your questions.</div>
+      </div>
+    </div>
+
+    <!-- Suggestions (shown when appropriate) -->
+    <div class="suggestions" style="display: none;" id="suggestionsContainer">
+      <div class="suggestions-title">💡 Try asking about:</div>
+      <div class="suggestion-pills" id="suggestionPills"></div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-group">
+        <input type="text" id="messageInput" placeholder="Ask about Mysoft Heaven (BD) Ltd..." autocomplete="off">
+        <button onclick="sendMessage()" id="sendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:8000/api";
+    let conversationId = "user-" + Date.now();
+    let isLoading = false;
+
+    // DOM Elements
+    const chatContainer = document.getElementById("chatContainer");
+    const messageInput = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const suggestionsContainer = document.getElementById("suggestionsContainer");
+    const suggestionPills = document.getElementById("suggestionPills");
+
+    // Load suggestions on startup
+    loadSuggestions();
+
+    // Event Listeners
+    messageInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter" && !isLoading) {
+        sendMessage();
+      }
+    });
+
+    messageInput.addEventListener("focus", () => {
+      // Clear empty state when user starts typing
+      if (chatContainer.querySelector(".empty-state")) {
+        chatContainer.innerHTML = "";
+        suggestionsContainer.style.display = "block";
+      }
+    });
+
+    async function sendMessage() {
+      const message = messageInput.value.trim();
+      if (!message || isLoading) return;
+
+      // Disable input
+      isLoading = true;
+      sendBtn.disabled = true;
+      messageInput.value = "";
+      messageInput.placeholder = "Sending...";
+
+      // Add user message to chat
+      addMessage(message, "user");
+
+      try {
+        // Add loading indicator
+        const loadingMsg = addMessage("", "bot", true);
+
+        // Send to backend
+        const response = await fetch(`${API_URL}/chat`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            message: message,
+            conversation_id: conversationId
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`Error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        // Remove loading indicator
+        loadingMsg.remove();
+
+        // Add bot response
+        addMessage(data.response, "bot", false, data.sources);
+
+        // Show relevance if low
+        if (data.relevance_score > 0 && data.relevance_score < 0.5) {
+          console.warn("Low relevance score:", data.relevance_score);
+        }
+
+      } catch (error) {
+        console.error("Error:", error);
+        addMessage(
+          "Sorry, I encountered an error. Please try again.",
+          "bot"
+        );
+      } finally {
+        // Re-enable input
+        isLoading = false;
+        sendBtn.disabled = false;
+        messageInput.placeholder = "Ask about Mysoft Heaven (BD) Ltd...";
+        messageInput.focus();
+      }
+    }
+
+    function addMessage(text, sender, isLoading = false, sources = []) {
+      const messageDiv = document.createElement("div");
+      messageDiv.className = `message ${sender}`;
+
+      let bubbleHTML = '';
+
+      if (isLoading) {
+        bubbleHTML = `
+                    <div class="message-bubble">
+                        <div class="loading">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                `;
+      } else {
+        let sourceHTML = '';
+        if (sources && sources.length > 0) {
+          sourceHTML = `<div class="source-indicator">✓ ${sources.length} source(s) referenced</div>`;
+        }
+
+        if (sender === "bot") {
+          bubbleHTML = `
+                        <div class="avatar">🤖</div>
+                        <div>
+                            <div class="message-bubble">${escapeHtml(text)}</div>
+                            ${sourceHTML}
+                        </div>
+                    `;
+        } else {
+          bubbleHTML = `
+                        <div class="message-bubble">${escapeHtml(text)}</div>
+                    `;
+        }
+      }
+
+      messageDiv.innerHTML = bubbleHTML;
+      chatContainer.appendChild(messageDiv);
+
+      // Scroll to bottom
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+
+      return messageDiv;
+    }
+
+    async function loadSuggestions() {
+      try {
+        const response = await fetch(`${API_URL}/suggestions`);
+        const data = await response.json();
+
+        suggestionPills.innerHTML = data.suggestions
+          .slice(0, 4)
+          .map(suggestion => `
+                        <div class="suggestion-pill" onclick="applySuggestion('${escapeHtml(suggestion)}')">${escapeHtml(suggestion)}</div>
+                    `)
+          .join("");
+      } catch (error) {
+        console.error("Error loading suggestions:", error);
+      }
+    }
+
+    function applySuggestion(suggestion) {
+      messageInput.value = suggestion;
+      messageInput.focus();
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+{
+  "government_clients": {
+    "count": "100+",
+    "projects_delivered": "500+",
+    "examples": [
+      "Bangladesh Parliament",
+      "Ministry of Land",
+      "ICT Division",
+      "Bangladesh Army",
+      "Ministry of Health & Family Welfare",
+      "Bangladesh Bureau of Statistics",
+      "University of Dhaka",
+      "National Institute of Local Government (NILG)"
+    ]
+  },
+  "private_clients": {
+    "count": "300+",
+    "projects_delivered": "1000+",
+    "examples": [
+      "CARITAS Bangladesh",
+      "Impress Group",
+      "Alliance Group",
+      "Lusaka Group",
+      "Textile & garment companies"
+    ]
+  },
+  "offshore_clients": {
+    "count": "500+",
+    "projects_delivered": "1200+"
+  },
+  "enterprise_deployment": {
+    "offices_served": "80,000+",
+    "office_users": "400,000+",
+    "coverage": "Nationwide deployment across Bangladesh"
+  },
+  "public_services": {
+    "digital_services": "500+",
+    "monthly_users": "600M+",
+    "citizens_served_historically": "1,100M+"
+  }
+}

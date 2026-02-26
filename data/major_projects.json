@@ -1,0 +1,66 @@
+{
+  "national_projects": [
+    {
+      "name": "Land Development Tax System",
+      "description": "Major national revenue collection system",
+      "statistics": {
+        "transactions": "2,800+ crore",
+        "citizens_covered": "11+ crore",
+        "concurrent_users": "50K+",
+        "daily_revenue": "10–12 crore BDT"
+      }
+    },
+    {
+      "name": "Case Management System",
+      "description": "Land office case and document management",
+      "statistics": {
+        "records_managed": "150M–200M",
+        "coverage": "Nationwide",
+        "benefit": "Reduces land office visits"
+      }
+    },
+    {
+      "name": "Unique Business ID System (UBID)",
+      "description": "Business digital identity system",
+      "statistics": {
+        "daily_traffic": "58M+"
+      }
+    },
+    {
+      "name": "Land Service Gateway (LSG)",
+      "description": "Centralized interoperability platform for land services",
+      "statistics": {
+        "transactions": "2,000+ crore"
+      }
+    },
+    {
+      "name": "E-Court System",
+      "description": "Judicial digitization and remote legal services"
+    },
+    {
+      "name": "Smart Case Management System",
+      "description": "Used by ministries & cabinet division"
+    },
+    {
+      "name": "Bangladesh Scouts Service System",
+      "description": "Nationwide youth service platform"
+    },
+    {
+      "name": "Parliament Library Automation",
+      "description": "Digitized parliamentary library operations"
+    },
+    {
+      "name": "Uttoradhikar Calculator",
+      "description": "Property inheritance calculation tool with nationwide usage"
+    }
+  ],
+  "document_digitization": {
+    "records_digitized": "100M+",
+    "clients": [
+      "Cabinet Division",
+      "Bangladesh Parliament",
+      "Land Ministry",
+      "Land Reforms Board"
+    ]
+  }
+}

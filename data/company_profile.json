@@ -1,0 +1,34 @@
+{
+  "company_name": "Mysoft Heaven (BD) Ltd.",
+  "founded": "2009",
+  "years_experience": "15+",
+  "tagline": "Leading software and digital transformation company in Bangladesh",
+  "mission": "To deliver secure, scalable, user-centric software solutions that simplify operations, enhance transparency, and enable data-driven decisions.",
+  "vision": "To become the most trusted technology partner for enterprise and governance software solutions globally.",
+  "headquarters": {
+    "address": "P.R. Tower, Level 8, Begum Rokeya Sarani, Mirpur, Dhaka-1216",
+    "city": "Dhaka",
+    "country": "Bangladesh",
+    "phone": "0241001094",
+    "mobile": "019776602-09",
+    "email": "info@mysoftheaven.com",
+    "website": "www.mysoftheaven.com"
+  },
+  "international_office": {
+    "location": "Miami, Florida, USA"
+  },
+  "team": {
+    "total_members": "120+",
+    "expertise": ["e-Governance", "Enterprise solutions", "Banking solutions", "Software solutions"]
+  },
+  "certifications": [
+    "ISO 9001",
+    "ISO 27001",
+    "ISO 20000"
+  ],
+  "awards": [
+    "WSIS Prize",
+    "Digital Bangladesh Award 2022 (Land Development Tax System)",
+    "Digital Bangladesh Award 2022 (Vumi Seba Mobile App)"
+  ]
+}

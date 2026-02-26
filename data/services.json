@@ -1,0 +1,55 @@
+{
+  "software_digital_solutions": {
+    "category": "Software & Digital Solutions",
+    "services": [
+      "E-Governance solutions",
+      "SaaS product development",
+      "Software product development",
+      "Customized software development",
+      "Enterprise resource planning (ERP)",
+      "Mobile app & game development"
+    ]
+  },
+  "data_it_services": {
+    "category": "Data & IT Services",
+    "services": [
+      "GIS data digitization",
+      "Data analysis & processing",
+      "Business process automation",
+      "IT consultancy & training",
+      "Outsourced project development",
+      "IT staff augmentation"
+    ]
+  },
+  "4ir_advanced_technologies": {
+    "category": "4IR & Advanced Technologies",
+    "technologies": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "AR & VR",
+      "Blockchain",
+      "Big Data",
+      "GIS Services"
+    ]
+  },
+  "end_to_end_delivery": {
+    "service_scope": "Complete end-to-end delivery including",
+    "phases": [
+      "Strategy",
+      "Architecture",
+      "Design",
+      "Development",
+      "Testing",
+      "Deployment",
+      "Continuous support"
+    ]
+  },
+  "core_strengths": {
+    "expertise": [
+      "Mission-critical systems",
+      "High-volume transaction platforms",
+      "Large user-base solutions",
+      "Complex operational workflow systems"
+    ]
+  }
+}

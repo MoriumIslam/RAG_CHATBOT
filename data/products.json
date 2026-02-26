@@ -1,0 +1,57 @@
+{
+  "financial_banking_systems": {
+    "category": "Financial & Banking Systems",
+    "products": [
+      {
+        "name": "Card Management System (CMS)",
+        "description": "Comprehensive card management and issuance"
+      },
+      {
+        "name": "Loan Management System (LMS)",
+        "description": "End-to-end loan lifecycle management"
+      },
+      {
+        "name": "Remittance Management System (RMS)",
+        "description": "Efficient remittance processing and tracking"
+      },
+      {
+        "name": "Fraud Analyzer (FA)",
+        "description": "Advanced fraud detection and prevention"
+      },
+      {
+        "name": "Real-Time Transaction Monitoring System",
+        "description": "Real-time monitoring and analytics of transactions"
+      }
+    ]
+  },
+  "enterprise_systems": {
+    "category": "Enterprise Systems",
+    "products": [
+      {
+        "name": "Document Management System (DMS)",
+        "description": "Centralized document storage and management"
+      },
+      {
+        "name": "Asset Management System (AMS)",
+        "description": "Organization-wide asset tracking and management"
+      },
+      {
+        "name": "Legal & Recovery Management System (LRMS)",
+        "description": "Legal case and recovery process management"
+      },
+      {
+        "name": "Customer Complaint Management System (CCMS)",
+        "description": "Complaint tracking and resolution management"
+      },
+      {
+        "name": "Environment Monitoring System (EMS)",
+        "description": "Environmental parameter monitoring and reporting"
+      }
+    ]
+  },
+  "revenue_collection": {
+    "revenue_collection_systems": "Total collected: 90,000M+ BDT",
+    "daily_collection": "10M–12M BDT",
+    "integration": "Integrates with banks, MFS, cards & internet banking"
+  }
+}
